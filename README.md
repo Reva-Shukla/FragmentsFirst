@@ -1,114 +1,296 @@
 # Fragments First
-
 ### Your words matter. Even the broken ones.
 
-A trauma-informed, AI-assisted medical documentation platform that transforms fragmented patient narratives into structured medical histories while preserving uncertainty, privacy and patient autonomy.
+**A trauma-informed, AI-assisted medical documentation platform that transforms fragmented patient narratives into structured medical histories while preserving uncertainty, privacy and patient autonomy.**
 
-**[Live Application](https://fragments-first.vercel.app) | [Video Demonstration](https://www.youtube.com/watch?v=0QvGvXB5W50)**
+[Live Application](https://fragments-first.vercel.app) · [Video Demonstration](https://www.youtube.com/watch?v=0QvGvXB5W50) · [GitHub Repository](https://github.com/Reva-Shukla/FragmentsFirst)
 
-Built for the AI for Medicine Hackathon 2026.
+**Challenge:** Prompt Wars × Hoollow  
+**Chosen Vertical:** Societal Benefit  
+**Domain:** Healthcare Technology · Artificial Intelligence
 
 ---
 
-## The Problem
+## 1. Problem Statement
 
-Medical documentation often assumes that patients can recall events clearly, organize them chronologically and communicate their experiences without difficulty.
+Medical documentation often assumes that patients can remember events clearly, arrange them chronologically and communicate their experiences in a structured way.
 
-For individuals experiencing distress, trauma or uncertainty, this can be challenging.
+This assumption can create difficulties for people experiencing distress, uncertainty, fragmented memories or communication barriers.
 
-Fragments First explores a patient-centered alternative: instead of expecting patients to adapt to medical documentation, we make documentation adapt to the patient.
+Important details may be omitted simply because a patient cannot recall exactly when something happened or how to explain it.
 
-Our identity draws inspiration from Kintsugi, the Japanese art of repairing broken pottery with gold, reflecting the importance of preserving fragmented stories rather than discarding them.
+Fragments First addresses this communication gap through an AI-assisted documentation workflow that adapts to the patient's account rather than forcing the patient to adapt to rigid documentation formats.
 
-## Our Approach
+Our guiding principle is simple:
+
+**A fragmented story is still worth documenting.**
+
+## 2. Target Persona
+
+Our primary persona is a patient who:
+
+- Has difficulty recalling medical experiences chronologically.
+- May remember symptoms or events in fragments.
+- Is uncertain about dates, sequences or specific details.
+- Needs time and flexibility to communicate personal experiences.
+- Wants control over how their information is reviewed and shared.
+
+Our secondary persona is a healthcare professional who needs structured, patient-approved information while retaining access to the original account for context.
+
+## 3. How Our Assistant Works
+
+Fragments First follows a five-stage workflow:
 
 **Express → Clarify → Reconstruct → Review → Share**
 
-| Stage | Purpose |
-|---|---|
-| Express | Capture experiences through written or voice-assisted input. |
-| Clarify | Gather context through flexible, guided questions. |
-| Reconstruct | Organize fragmented narratives using AI assistance. |
-| Review | Compare original and reconstructed information and obtain patient approval. |
-| Share | Enable consent-controlled access for assigned professionals. |
+### Stage 1: Express
 
-## Key Features
+Patients describe their experiences in their own words.
+
+The platform supports written and voice-assisted documentation, allowing users to communicate without having to produce a perfectly organized medical history.
+
+### Stage 2: Clarify
+
+The clarification workflow helps gather additional context through guided questions.
+
+It accommodates incomplete information and does not require patients to invent dates, details or chronological sequences they cannot remember.
+
+### Stage 3: Reconstruct
+
+Google Gemini assists in organizing fragmented narratives into structured medical histories.
+
+The reconstruction process is designed to retain the source information and distinguish known details from uncertainty.
+
+The original patient narrative remains preserved.
+
+### Stage 4: Review
+
+Patients can compare their original narrative with the AI-assisted reconstruction.
+
+They retain control over whether to approve a particular reconstruction version.
+
+### Stage 5: Share
+
+Approved information can be accessed by assigned healthcare professionals only when the required authorization and active patient consent conditions are satisfied.
+
+Reconstruction approval and permission to share are separate decisions.
+
+---
+
+## 4. Context-Aware Assistant Logic
+
+The assistant is designed around the information provided by the patient rather than assuming every account is complete.
+
+| Patient context | Intended system behaviour |
+|---|---|
+| Complete information | Organize the available details into a structured narrative. |
+| Missing dates | Preserve the uncertainty rather than inventing dates. |
+| Fragmented chronology | Retain known relationships without forcing an unsupported timeline. |
+| Incomplete descriptions | Use guided clarification to gather additional context. |
+| Uncertain details | Preserve uncertainty instead of presenting assumptions as facts. |
+| Patient edits | Keep the original account available for comparison. |
+| Reconstruction not approved | Do not treat it as an approved version for professional sharing. |
+| Consent revoked | Block subsequent protected access requiring that consent. |
+
+The assistant supports documentation and organization. It does not independently diagnose conditions, recommend treatments or replace professional judgment.
+
+---
+
+## 5. Core Features
 
 ### Patient Workspace
 
-- Personal medical narratives and private drafts
-- Guided history intake
-- Voice-assisted documentation
-- Gemini-powered narrative reconstruction
-- Original and reconstructed narrative comparison
-- Source grounding and uncertainty preservation
-- Supporting medical records
-- Reconstruction-specific approval
-- Consent management and access revocation
+- Guided medical history intake.
+- Private narratives and drafts.
+- Written and voice-assisted documentation.
+- Gemini-powered narrative reconstruction.
+- Original and reconstructed narrative comparison.
+- Supporting medical records.
+- Reconstruction-specific approval.
+- Consent management and access revocation.
 
 ### Professional Workspace
 
-- Assigned patient records
-- Patient-approved medical histories
-- Structured narrative review
-- Source-grounded information
-- Documentation and reporting
-- Audit trails and accountability
+- Assigned patient records.
+- Patient-approved medical histories.
+- Structured narrative review.
+- Documentation and reporting.
+- Audit trails and accountability.
 
-## System Architecture
+### Privacy and Security
+
+- JWT-based authentication.
+- Role-based authorization.
+- Professional assignment verification.
+- Active and unexpired consent validation.
+- Reconstruction-specific patient approval.
+- Consent receipts and audit events.
+- Access revocation.
+- Isolated public demonstration sessions.
+
+---
+
+## 6. System Architecture
+
+The application uses a modular full-stack architecture.
 
 ```mermaid
 flowchart TD
-    P[Patient Portal] --> F[React Frontend]
-    H[Professional Portal] --> F
-    F --> B[FastAPI Backend]
-    B --> S[Authentication and Authorization]
-    B --> C[Consent and Approval Validation]
-    B --> A[AI Processing Layer]
-    B --> D[SQLAlchemy]
-    A --> G[Google Gemini]
-    D --> DB[(PostgreSQL)]
-    B --> L[Audit Logging]
+    A[Patient Portal] --> F[React Frontend]
+    B[Professional Portal] --> F
+    F --> C[FastAPI Backend]
+    C --> D[Authentication and Authorization]
+    C --> E[Consent and Approval Validation]
+    C --> G[AI Processing Layer]
+    G --> H[Google Gemini]
+    C --> I[SQLAlchemy]
+    I --> J[(PostgreSQL)]
+    C --> K[Audit Logging]
 ```
 
-The architecture separates presentation, application logic, AI processing, authorization and persistent storage.
+The frontend handles user interaction, while the backend enforces authentication, authorization, consent and approval requirements.
 
-Patient approval applies to an individual reconstruction version. Professional access additionally requires assignment and active, unexpired consent.
+Patient approval applies to a specific reconstruction version. Professional access additionally requires assignment and active, unexpired consent.
 
-## Technology Stack
+---
 
-| Layer | Technologies |
+## 7. Technology Stack
+
+| Component | Technology |
 |---|---|
 | Frontend | React, JavaScript, Vite, HTML, CSS |
 | Backend | Python, FastAPI, REST APIs |
-| AI | Google Gemini |
+| AI integration | Google Gemini |
 | Database | PostgreSQL, Neon |
-| ORM and migrations | SQLAlchemy, Alembic |
+| ORM | SQLAlchemy |
+| Database migrations | Alembic |
 | Authentication | JWT |
-| Testing | Pytest |
-| Deployment | Vercel, Render |
+| Backend testing | Pytest |
+| Frontend deployment | Vercel |
+| Backend deployment | Render |
 
-## Live Demonstration
+---
 
-Visit https://fragments-first.vercel.app and select the Patient Demo or Professional Demo.
+## 8. Testing and Evaluation
 
-The public demonstration provides isolated sessions using synthetic patient information and a dedicated demo database.
+We distinguish software functionality from AI reconstruction quality and clinical effectiveness.
 
-- Temporary paired patient and professional sessions
-- Consent-aware professional access
-- Synthetic medical histories
-- Simulated AI responses
-- Session isolation from the primary application database
+### Software Testing
 
-Certain live capabilities, including transcription and file handling, are restricted in the public demo.
+Backend regression tests cover application behavior, authentication, authorization, consent enforcement and demo-session isolation.
 
-The hosted backend may require additional startup time after inactivity.
+Frontend linting and production builds are used to check application integrity.
+
+```bash
+npm run lint
+npm run build
+```
+
+Backend tests can be executed using:
+
+```bash
+python -m pytest backend/tests
+```
+
+Run the backend test suite in an appropriate disposable test environment because tests may recreate local test databases and synthetic files.
+
+### AI Reconstruction Evaluation
+
+Live Gemini-powered reconstruction has undergone functional testing.
+
+We identify the following metrics for evaluating reconstruction quality:
+
+| Metric | What it measures |
+|---|---|
+| Factual consistency | Whether reconstructed claims are supported by the original narrative. |
+| Information completeness | Whether relevant source information is retained. |
+| Unsupported additions | Claims introduced without support from the source. |
+| Uncertainty preservation | Whether uncertain details remain explicitly uncertain. |
+| Chronological accuracy | Whether known temporal relationships are preserved. |
+
+We do not claim quantitative clinical accuracy or formal clinical validation without documented evaluation results.
+
+---
+
+## 9. Security, Privacy and Responsible AI
+
+Patient narratives can contain highly sensitive information. Privacy and patient control are therefore central design requirements.
+
+Our implementation includes:
+
+- Authentication and role-based access controls.
+- Professional assignment verification.
+- Consent validation on protected access.
+- Version-specific patient approval.
+- Access revocation.
+- Audit logging.
+- Isolated synthetic demonstration sessions.
+
+### Public Demonstration
+
+The hosted application provides isolated demonstration sessions using synthetic patient information and a dedicated demo database.
+
+The public demo uses simulated AI responses. Certain capabilities, including live transcription and file handling, are restricted in the demonstration environment.
 
 **Do not enter real or sensitive medical information into the public demonstration.**
 
-## Local Development
+### Limitations
 
-### Prerequisites
+AI-generated reconstructions may omit context, introduce unsupported details or misrepresent uncertain information.
+
+Our safeguards reduce certain risks but cannot eliminate them.
+
+Fragments First is a documentation-support prototype. It is not a diagnostic or treatment system and has no established clinical validation.
+
+---
+
+## 10. Assumptions
+
+Our design is based on the following assumptions:
+
+1. Patients should be allowed to describe experiences in their own words.
+2. Missing information should remain missing rather than being fabricated.
+3. AI-generated reconstructions should remain distinguishable from original patient statements.
+4. Patients should review and approve reconstructed information.
+5. Approval to reconstruct information must not automatically grant permission to share it.
+6. Healthcare professionals should only access information when assignment and consent requirements are satisfied.
+7. AI assistance must not replace clinical judgment.
+
+---
+
+## 11. Who Benefits and Who Could Be Harmed?
+
+### Potential Benefits
+
+**Patients:** More flexible documentation, guided clarification and greater control over personal narratives.
+
+**Healthcare professionals:** Structured, patient-approved information that can be reviewed alongside original accounts.
+
+**Healthcare systems:** A potential approach to improving the completeness and organization of patient-provided documentation.
+
+### Potential Harms
+
+- AI-generated content may misrepresent a patient's experience.
+- Important context may be omitted.
+- Sensitive information may be exposed through unauthorized access.
+- Language, disability or limited digital access may create accessibility barriers.
+- Users may mistakenly interpret generated documentation as clinically verified information.
+
+### Mitigation
+
+We preserve original narratives, support patient review, separate reconstruction approval from sharing consent and enforce access restrictions at the backend.
+
+Independent clinical validation, accessibility evaluation and further security assessment remain necessary.
+
+---
+
+## 12. Deployment and Setup
+
+### Live Application
+
+https://fragments-first.vercel.app
+
+### Local Development Prerequisites
 
 - Python 3.13
 - Node.js 24
@@ -116,16 +298,14 @@ The hosted backend may require additional startup time after inactivity.
 - Git
 - Gemini API key for live AI functionality
 
-### 1. Clone the repository
+### Clone the repository
 
-```powershell
-git clone https://github.com/Reva-Shukla/Fragments-First.git
-cd Fragments-First
+```bash
+git clone https://github.com/Reva-Shukla/FragmentsFirst.git
+cd FragmentsFirst
 ```
 
-### 2. Install dependencies
-
-Run from the repository root:
+### Install dependencies
 
 ```powershell
 npm ci
@@ -135,181 +315,80 @@ py -3.13 -m venv .venv
 Copy-Item backend/.env.example backend/.env
 ```
 
-The Python dependency lock records verified Windows/Python 3.13 versions. Audit the resolved environment separately when deploying on another platform.
+Configure the environment variables using the provided template.
 
-### 3. Configure environment variables
+Important configuration includes:
 
-Configure the ignored `backend/.env` file using the provided environment template.
-
-- `SECRET_KEY`: Unique, high-entropy authentication secret.
-- `GEMINI_API_KEY`: Required for live Gemini functionality.
-- `DEMO_MODE=false`: Enables normal operation rather than simulated AI.
-- `TRANSCRIPTION_PROVIDER=gemini`: Enables Gemini-based voice transcription.
-
-Follow the deployment documentation for PostgreSQL configuration, frontend origins and isolated public demo settings.
+- `SECRET_KEY`
+- `GEMINI_API_KEY`
+- `DEMO_MODE`
+- `TRANSCRIPTION_PROVIDER`
 
 Never commit API keys, database credentials or environment files.
 
-### 4. Start the backend
+### Start the backend
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-### 5. Start the frontend
+### Start the frontend
 
 In a separate terminal:
 
-```powershell
+```bash
 npm run dev -- --host 127.0.0.1
 ```
 
-| Service | Address |
+| Service | Local address |
 |---|---|
 | Frontend | http://127.0.0.1:5173 |
 | Backend | http://127.0.0.1:8000 |
 | API documentation | http://127.0.0.1:8000/docs |
 | Health endpoint | http://127.0.0.1:8000/health |
 
-The root Vite application is the current medical edition. The separate `frontend/` directory is a legacy frontend.
+For cloud deployment, database migrations and additional configuration, refer to:
 
-## Security and Privacy
+- [Deployment Guide](DEPLOYMENT.md)
+- [Backend Documentation](backend/README.md)
 
-Fragments First implements layered access controls:
+---
 
-- JWT-based authentication
-- Role-based authorization
-- Professional assignment verification
-- Active and unexpired consent validation
-- Reconstruction-specific patient approval
-- Consent receipts and audit events
-- Access revocation
-- Isolated public demo sessions
+## 13. Future Scope
 
-Private drafts, supporting uploads and archived PDFs remain patient-only.
+- Quantitative evaluation using held-out synthetic narratives.
+- Comparison against non-AI documentation baselines.
+- Healthcare professional feedback.
+- Improved multilingual accessibility.
+- Further security and privacy evaluation.
+- Clinical usability and safety assessment.
 
-Revocation blocks subsequent protected API requests. Logout clears browser session state; previously copied bearer tokens may remain valid until expiration unless the account is disabled or the signing key is rotated.
+---
 
-These controls support privacy but do not constitute regulatory certification or a comprehensive security audit.
+## 14. Team and Contributions
 
-## Evaluation and Testing
-
-Fragments First distinguishes software correctness from AI reconstruction quality and clinical effectiveness.
-
-### Software Verification
-
-Backend regression tests cover application behavior, authentication, authorization, consent enforcement and demo-session isolation.
-
-Frontend linting and production builds are used to verify application integrity.
-
-```powershell
-npm run lint
-npm run build
-```
-
-Run backend tests from a disposable working directory because the suite recreates a local test database and writes synthetic files.
-
-```powershell
-python -m pytest /path/to/backend/tests
-```
-
-### AI Reconstruction
-
-Live reconstruction has undergone functional testing.
-
-The reconstruction pipeline preserves the original narrative, supports source grounding and requires patient review before approved information becomes available to professionals.
-
-Our reconstruction quality evaluation framework considers:
-
-| Metric | Measurement |
-|---|---|
-| Factual consistency | Proportion of reconstructed claims supported by the original narrative |
-| Information completeness | Proportion of relevant source facts retained |
-| Unsupported additions | Number of unsupported claims per reconstruction |
-| Uncertainty preservation | Proportion of uncertain source details correctly retained |
-| Chronological accuracy | Proportion of known temporal relationships correctly represented |
-
-Exact source quotations alone do not establish medical accuracy.
-
-Functional testing does not establish clinical effectiveness. Quantitative reconstruction results and formal clinical validation are not claimed without documented evidence.
-
-## Responsible AI
-
-Fragments First supports documentation and communication. It does not:
-
-- Diagnose medical conditions
-- Recommend treatment or medication
-- Replace professional medical judgment
-- Guarantee the clinical accuracy of AI-generated information
-
-Patients retain control over reconstruction approval and sharing decisions.
-
-The AI Transparency and Evaluation page explains the intended use, limitations and evaluation framework.
-
-## Who Benefits, and Who Could Be Harmed
-
-### Potential Benefits
-
-Patients who experience difficulty communicating medical histories may benefit from flexible narrative input and guided clarification.
-
-Healthcare professionals may benefit from reviewing organized, patient-approved histories alongside original accounts.
-
-### Potential Harms
-
-AI-generated summaries may omit important information, introduce unsupported details or misrepresent uncertain events.
-
-Sensitive narratives may also create privacy risks if accessed or shared inappropriately. Patients with limited digital access or language barriers may face additional challenges.
-
-### Mitigation
-
-Fragments First preserves original narratives, requires human review, separates approval from sharing consent and enforces backend access restrictions.
-
-These safeguards reduce certain risks but cannot eliminate them. Clinical validation, accessibility evaluation and independent security assessment remain necessary before real-world medical deployment.
-
-## Deployment
-
-The application is deployed using:
-
-- Vercel — frontend
-- Render — FastAPI backend
-- Neon — PostgreSQL databases
-
-For cloud configuration, database migrations and operational requirements, refer to:
-
-- [Cloud Deployment Guide](DEPLOYMENT.md)
-- [Backend Setup and API Documentation](backend/README.md)
-
-Production deployment requires HTTPS, explicit frontend origins, secure authentication secrets, private storage, database backups and appropriate request and abuse limits.
-
-Local demo flags and public demo configuration must remain distinct.
-
-## Roadmap
-
-Our next priorities include:
-
-- Quantitative evaluation using held-out synthetic narratives
-- Comparison against a non-AI documentation baseline
-- Healthcare professional feedback
-- Improved multilingual accessibility
-- Further security and privacy evaluation
-- Clinical usability and safety assessment
-
-## Team
+Fragments First was developed collaboratively by:
 
 - Reva Shukla
 - Jiya Anand
 - Manan Khandelwal
 - Kalash Watts
 
-## AI Disclosure
+This repository represents the team's collaborative project. Individual contributions should be credited according to the work performed.
+
+---
+
+## 15. AI Disclosure
 
 Google Gemini is integrated into the AI-assisted documentation workflow.
 
-AI-assisted development tools were used during implementation, debugging and documentation. The project demonstration uses AI-generated narration, and the project thumbnail uses AI-generated artwork.
+AI-assisted development tools were used during implementation, debugging and documentation. The demonstration video uses AI-generated narration, and the project thumbnail uses AI-generated artwork.
 
-## Disclaimer
+---
 
-Fragments First is a research and educational prototype. It has no established clinical validation and is not intended for independent medical decision-making.
+## 16. Disclaimer
+
+Fragments First is a research and educational prototype. It is not clinically validated and must not be used as an independent basis for medical diagnosis or treatment.
 
 ---
 
